@@ -230,7 +230,9 @@ func (r *RDB) CurrentStats(qname string) (*Stats, error) {
 	stats.Size = size
 	memusg, err := r.memoryUsage(qname)
 	if err != nil {
-		return nil, errors.E(op, errors.CanonicalCode(err), err)
+		// MEMORY USAGE not supported (e.g., AWS ElastiCache Serverless)
+		// Continue without memory stats
+		memusg = 0
 	}
 	stats.MemoryUsage = memusg
 	return stats, nil
